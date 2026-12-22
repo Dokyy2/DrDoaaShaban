@@ -637,25 +637,16 @@ function updateClock() {
 
 function animateStats() {
     const counters = [...document.querySelectorAll(".stat-number")];
-    const cairoParts = new Intl.DateTimeFormat("en-US", {
-        timeZone: "Africa/Cairo", year: "numeric", month: "2-digit", day: "2-digit"
-    }).formatToParts(new Date());
-    const cairoPart = type => Number(cairoParts.find(part => part.type === type)?.value || 0);
-    const todayCairo = Date.UTC(cairoPart("year"), cairoPart("month") - 1, cairoPart("day")) / 86400000;
-    const baselineCairo = Date.UTC(2026, 10, 13) / 86400000;
-    const elapsedDays = Math.max(0, todayCairo - baselineCairo);
     const renderCounter = el => {
         if (el.dataset.counted === "true") return;
         el.dataset.counted = "true";
-        const initial = Math.max(0, Number.parseInt(el.dataset.target, 10) || 0);
-        const weeklyIncrease = Math.max(0, Number.parseInt(el.dataset.weeklyIncrease, 10) || 0);
-        const target = initial + Math.floor(elapsedDays * weeklyIncrease / 7);
+        const target = Math.max(0, Number.parseInt(el.dataset.target, 10) || 0);
         const start = performance.now();
         const duration = 1050;
         const frame = now => {
             const progress = Math.min(1, (now - start) / duration);
             const eased = 1 - Math.pow(1 - progress, 4);
-            el.textContent = Math.round(target * eased).toLocaleString(currentLang === "ar" ? "ar-EG" : "en-US");
+            el.textContent = Math.round(target * eased).toLocaleString(currentLang === "ar" ? "ar-EG" : "en-US") + "+";
             if (progress < 1) requestAnimationFrame(frame);
         };
         requestAnimationFrame(frame);
