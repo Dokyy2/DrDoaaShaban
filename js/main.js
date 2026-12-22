@@ -748,7 +748,7 @@ function visitCard(type, icon, label, special = false) {
     const desc = visitDesc[currentLang][type];
 
     return `
-        <button class="visit-option ${special ? "special" : ""} ${familyClass}" type="button" onclick="selectVisit('${type}')">
+        <button class="visit-option ${special ? "special" : ""} ${familyClass}" type="button" data-action="select-visit" data-arg="${type}">
             <span class="visit-option-icon ${type === "pregnancy" ? "pregnancy-option-icon" : ""}">${type === "pregnancy" ? pregnancyMascotArt() : `<i class="fa-solid ${icon}" aria-hidden="true"></i>`}</span>
             <span class="visit-option-copy"><strong>${label}</strong><span>${desc}</span></span>
             <span class="visit-option-arrow" aria-hidden="true"><i class="fa-solid fa-arrow-left"></i></span>
@@ -866,7 +866,7 @@ function renderBookingForm() {
 
             ${bookingDataNotice()}
 
-            <button class="inline-back-btn" onclick="goBackInSite()">
+            <button class="inline-back-btn" data-action="go-back">
                 <i class="fa-solid fa-arrow-right"></i> ${t("back")}
             </button>
         </div>
@@ -890,7 +890,7 @@ function renderPregnancyCalc(selectedDate = "") {
                     <label>${t("pregDate")}</label>
                     <div class="pregnancy-date-picker">
                         <input type="date" id="lastPeriodDate" max="${today}" value="${selectedDate}" aria-describedby="pregnancyDateHint">
-                        <button class="pregnancy-date-hint" type="button" onclick="openPregnancyDatePicker()" aria-label="${currentLang === "ar" ? "اضغطي لاختيار التاريخ" : "Open the date picker"}">
+                        <button class="pregnancy-date-hint" type="button" data-action="open-pregnancy-date" aria-label="${currentLang === "ar" ? "اضغطي لاختيار التاريخ" : "Open the date picker"}">
                             <i class="fa-solid fa-calendar-days" aria-hidden="true"></i>
                             <span id="pregnancyDateHint">${currentLang === "ar" ? "اضغطي هنا لاختيار تاريخ أول يوم في آخر دورة" : "Tap here to choose the first day of your last period"}</span>
                             <i class="fa-solid fa-arrow-down" aria-hidden="true"></i>
@@ -899,13 +899,13 @@ function renderPregnancyCalc(selectedDate = "") {
                 </div>
             </div>
 
-            <button class="smart-submit pregnancy-submit" style="margin-top:16px;" onclick="calculatePregnancy()">
+            <button class="smart-submit pregnancy-submit" style="margin-top:16px;" data-action="calculate-pregnancy">
                 <i class="fa-solid fa-baby"></i> ${t("pregBtn")}
             </button>
 
             <div id="pregnancyResult"></div>
 
-            <button class="inline-back-btn" onclick="goBackInSite()">
+            <button class="inline-back-btn" data-action="go-back">
                 <i class="fa-solid fa-arrow-right"></i> ${t("back")}
             </button>
         </div>
@@ -1077,10 +1077,10 @@ function check15Days() {
 
     if (diff > 15) {
         fb.innerHTML = `<span style="color:var(--error-red);">${currentLang === "ar" ? "المدة تجاوزت 15 يوماً. من فضلك احجزي كشف جديد." : "More than 15 days. Please book a new visit."}</span>`;
-        sub.innerHTML = `<button class="smart-submit" onclick="selectVisit('first')">${currentLang === "ar" ? "حجز كشف جديد" : "Book New Visit"}</button>`;
+        sub.innerHTML = `<button class="smart-submit" data-action="select-visit" data-arg="first">${currentLang === "ar" ? "حجز كشف جديد" : "Book New Visit"}</button>`;
     } else {
         fb.innerHTML = `<span style="color:var(--success-green);">${currentLang === "ar" ? "متاح للاستشارة. متبقي " + (15 - diff) + " يوم داخل مدة المتابعة." : "Consultation available. " + (15 - diff) + " days remaining."}</span>`;
-        sub.innerHTML = `<button class="smart-submit" onclick="submitBooking()"><i class="fa-solid fa-calendar-check"></i> ${t("confirm")}</button>`;
+        sub.innerHTML = `<button class="smart-submit" data-action="submit-booking"><i class="fa-solid fa-calendar-check"></i> ${t("confirm")}</button>`;
     }
 }
 
@@ -1347,7 +1347,7 @@ function showBirthSuccess(valid, finalId, message) {
             <div class="notice-board ${IS_LOCAL_PREVIEW ? "local-preview-result" : ""}">${IS_LOCAL_PREVIEW ? (currentLang === "ar" ? "محاكاة محلية فقط: لم يتم إرسال الحجز أو حفظه في الشيت، ولم تُرسل أي رسالة." : "Local preview only: this request was not sent or saved, and no message was sent.") : (currentLang === "ar" ? "برجاء التواصل مع العيادة لتحديد تفاصيل حجز الولادة وموعد الحضور المناسب." : "Please contact the clinic to arrange delivery booking details.")}</div>
             ${bookingDataNotice()}
             ${!IS_LOCAL_PREVIEW ? `<a href="${waUrl}" target="_blank" rel="noopener noreferrer" class="premium-wa-link"><i class="fa-brands fa-whatsapp"></i> ${currentLang === "ar" ? "إرسال البيانات للعيادة" : "Send details to clinic"}</a>` : ""}
-            <button class="inline-back-btn" onclick="goBackInSite()">${currentLang === "ar" ? "رجوع للرئيسية" : "Back"}</button>
+            <button class="inline-back-btn" data-action="go-back">${currentLang === "ar" ? "رجوع للرئيسية" : "Back"}</button>
         </div>
     `;
     document.getElementById("bookingArea").scrollIntoView({ behavior: "smooth", block: "center" });
@@ -1425,7 +1425,7 @@ function showSuccess(valid, finalId, typeAr, message, hasAttachment) {
             <div class="notice-board ${IS_LOCAL_PREVIEW ? "local-preview-result" : ""}">${noticeBoardHtml}</div>
             ${bookingDataNotice()}
             ${(!IS_LOCAL_PREVIEW && typeAr !== formText.ar.contacts && typeAr !== formText.en.contacts) ? `<a href="${waUrl}" target="_blank" rel="noopener noreferrer" class="premium-wa-link"><i class="fa-brands fa-whatsapp"></i> ${currentLang === "ar" ? "إرسال البيانات للعيادة" : "Send details to clinic"}</a>` : ""}
-            <button class="inline-back-btn" onclick="goBackInSite()">${currentLang === "ar" ? "رجوع للرئيسية" : "Back"}</button>
+            <button class="inline-back-btn" data-action="go-back">${currentLang === "ar" ? "رجوع للرئيسية" : "Back"}</button>
         </div>
     `;
 
@@ -1474,7 +1474,7 @@ function showDuplicated(oldData, finalId, msg, hasAttachment, message) {
             </div>
             ${bookingDataNotice()}
             <a href="${waUrl}" target="_blank" class="premium-wa-link"><i class="fa-brands fa-whatsapp"></i> ${currentLang === "ar" ? "التواصل مع العيادة" : "Contact clinic"}</a>
-            <button class="inline-back-btn" onclick="goBackInSite()">${currentLang === "ar" ? "رجوع للرئيسية" : "Back"}</button>
+            <button class="inline-back-btn" data-action="go-back">${currentLang === "ar" ? "رجوع للرئيسية" : "Back"}</button>
         </div>
     `;
     document.getElementById("bookingArea").scrollIntoView({ behavior: "smooth", block: "center" });
@@ -1483,3 +1483,26 @@ function showDuplicated(oldData, finalId, msg, hasAttachment, message) {
 function handleVibrate() {
     if ("vibrate" in navigator) navigator.vibrate(60);
 }
+
+
+// Security hardening (2026-12-22): delegated actions replace inline onclick
+// handlers so Content-Security-Policy can forbid inline scripts.
+document.addEventListener('click', function (event) {
+    var el = event.target.closest('[data-action]');
+    if (!el) return;
+    var actions = {
+        'close-fri': function () { if (typeof closeFri === 'function') closeFri(); },
+        'close-soft-alert': function () { if (typeof closeSoftAlert === 'function') closeSoftAlert(); },
+        'toggle-language': function () { if (typeof toggleLanguage === 'function') toggleLanguage(); },
+        'toggle-mobile-menu': function () { if (typeof toggleMobileMenu === 'function') toggleMobileMenu(); },
+        'vibrate': function () { if (typeof handleVibrate === 'function') handleVibrate(); },
+        'select-visit': function () { if (typeof selectVisit === 'function') selectVisit(el.dataset.arg); },
+        'submit-birth': function () { if (typeof submitBirth === 'function') submitBirth(); },
+        'submit-booking': function () { if (typeof submitBooking === 'function') submitBooking(); },
+        'go-back': function () { if (typeof goBackInSite === 'function') goBackInSite(); },
+        'open-pregnancy-date': function () { if (typeof openPregnancyDatePicker === 'function') openPregnancyDatePicker(); },
+        'calculate-pregnancy': function () { if (typeof calculatePregnancy === 'function') calculatePregnancy(); },
+        'scroll-top': function () { window.scrollTo({ top: 0, behavior: 'smooth' }); }
+    };
+    if (actions[el.dataset.action]) actions[el.dataset.action]();
+});

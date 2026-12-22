@@ -3,6 +3,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-YNT+1UG9rm7bff4JRpsLU1GQfqdZXtwkdymUeehmPIA='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://cdnjs.cloudflare.com; font-src 'self' data: https://fonts.gstatic.com https://cdnjs.cloudflare.com; img-src 'self' data: blob: https://i.ibb.co; connect-src 'self' https://script.google.com https://script.googleusercontent.com; frame-src https://www.google.com https://dokyy2.github.io; media-src 'self' data: blob:; worker-src 'self' blob:; manifest-src 'self'; base-uri 'self'; form-action 'self'; object-src 'none'; upgrade-insecure-requests">
+<meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="google-site-verification" content="WGAcOxOieEvPij67DrHYH4wQlfC0y5rN0F0aF7dE0Bk" />
 
 <meta name="description" content="عيادة دكتورة دعاء شعبان للنساء والتوليد والتجميل النسائي في اللبيني بالهرم. احجزي موعدك إلكترونيًا، متابعة حمل وحاسبة حمل. مواعيد العمل 4 إلى 10 مساءً، إجازة الاثنين والخميس والجمعة.">
@@ -68,7 +70,7 @@
         <i class="fa-solid fa-calendar-xmark"></i>
         <h3 data-i18n="holidayTitle">تنبيه المواعيد</h3>
         <p data-i18n="holidayMsg">الإجازة الأسبوعية للعيادة أيام الاثنين والخميس والجمعة. من فضلكِ اختاري يوماً آخر للحجز.</p>
-        <button class="btn btn-primary" onclick="closeFri()" data-i18n="understood">فهمت</button>
+        <button class="btn btn-primary" data-action="close-fri" data-i18n="understood">فهمت</button>
     </div>
 </div>
 
@@ -77,7 +79,7 @@
         <i class="fa-solid fa-circle-exclamation"></i>
         <h3 id="softAlertTitle">تنبيه بسيط</h3>
         <p id="softAlertMsg">من فضلك أكملي البيانات المطلوبة.</p>
-        <button class="btn btn-primary" onclick="closeSoftAlert()">تمام</button>
+        <button class="btn btn-primary" data-action="close-soft-alert">تمام</button>
     </div>
 </div>
 
@@ -116,18 +118,18 @@
     </nav>
 
     <div class="control-group">
-        <button class="text-btn" id="langBtn" onclick="toggleLanguage()">EN</button>
-        <button class="icon-btn mobile-menu-btn" onclick="toggleMobileMenu()" title="Menu"><i class="fa-solid fa-bars"></i></button>
+        <button class="text-btn" id="langBtn" data-action="toggle-language">EN</button>
+        <button class="icon-btn mobile-menu-btn" data-action="toggle-mobile-menu" title="Menu"><i class="fa-solid fa-bars"></i></button>
     </div>
 
     <div class="mobile-menu" id="mobileMenu">
-        <a href="#about" onclick="toggleMobileMenu()" data-i18n="navAbout">عن الدكتورة</a>
-        <a href="#gallery" onclick="toggleMobileMenu()">الذكريات</a>
-        <a href="#services" onclick="toggleMobileMenu()" data-i18n="navServices">الخدمات</a>
-        <a href="#booking" onclick="toggleMobileMenu()" data-i18n="navBooking">الحجز</a>
-        <a href="#assistant" onclick="toggleMobileMenu()" data-i18n="navAssistant">مساعدك بعد الولادة</a>
-        <a href="#reviews" onclick="toggleMobileMenu()" data-i18n="navReviews">آراء المرضى</a>
-        <a href="#contact" onclick="toggleMobileMenu()" data-i18n="navContact">العنوان</a>
+        <a href="#about" data-action="toggle-mobile-menu" data-i18n="navAbout">عن الدكتورة</a>
+        <a href="#gallery" data-action="toggle-mobile-menu">الذكريات</a>
+        <a href="#services" data-action="toggle-mobile-menu" data-i18n="navServices">الخدمات</a>
+        <a href="#booking" data-action="toggle-mobile-menu" data-i18n="navBooking">الحجز</a>
+        <a href="#assistant" data-action="toggle-mobile-menu" data-i18n="navAssistant">مساعدك بعد الولادة</a>
+        <a href="#reviews" data-action="toggle-mobile-menu" data-i18n="navReviews">آراء المرضى</a>
+        <a href="#contact" data-action="toggle-mobile-menu" data-i18n="navContact">العنوان</a>
     </div>
 </header>
 
@@ -137,7 +139,7 @@
 
             <div class="hero-actions">
                 <a href="#booking" class="btn btn-primary"><i class="fa-solid fa-calendar-check"></i> <span data-i18n="bookNow">احجزي موعدك الآن</span></a>
-                <a href="https://wa.me/201125337717" target="_blank" class="btn btn-ghost"><i class="fa-brands fa-whatsapp"></i> <span data-i18n="whatsappNow">تواصلي واتساب</span></a>
+                <a href="https://wa.me/201125337717" target="_blank" rel="noopener noreferrer" class="btn btn-ghost"><i class="fa-brands fa-whatsapp"></i> <span data-i18n="whatsappNow">تواصلي واتساب</span></a>
             </div>
             <div class="hero-note" data-i18n="heroTitle">حجزك مع د. دعاء شعبان أصبح أسهل</div>
         </div>
@@ -347,12 +349,12 @@
             <div class="contact-line"><i class="fa-solid fa-clock"></i><div><b data-i18n="hoursLabel">مواعيد العمل:</b><br><span data-i18n="hoursText">من 4 مساءً إلى 10 مساءً</span><br><span data-i18n="holidayFooter">الإجازة الأسبوعية: الاثنين والخميس والجمعة</span></div></div>
 
             <div class="social-links">
-                <a href="https://www.facebook.com/share/1BvSArkpXk/" target="_blank" class="social-icon fb" title="Facebook"><i class="fa-brands fa-facebook-f"></i></a>
-                <a href="https://www.instagram.com/dr.doaa.shaban?igsh=MTNjNjJ1end3bzczeQ==" target="_blank" class="social-icon ig" title="Instagram"><i class="fa-brands fa-instagram"></i></a>
-                <a href="https://www.tiktok.com/@doaaobgyn?_r=1&_t=ZS-96BMLWSyNdY" target="_blank" class="social-icon tt" title="TikTok"><i class="fa-brands fa-tiktok"></i></a>
+                <a href="https://www.facebook.com/share/1BvSArkpXk/" target="_blank" rel="noopener noreferrer" class="social-icon fb" title="Facebook"><i class="fa-brands fa-facebook-f"></i></a>
+                <a href="https://www.instagram.com/dr.doaa.shaban?igsh=MTNjNjJ1end3bzczeQ==" target="_blank" rel="noopener noreferrer" class="social-icon ig" title="Instagram"><i class="fa-brands fa-instagram"></i></a>
+                <a href="https://www.tiktok.com/@doaaobgyn?_r=1&_t=ZS-96BMLWSyNdY" target="_blank" rel="noopener noreferrer" class="social-icon tt" title="TikTok"><i class="fa-brands fa-tiktok"></i></a>
             </div>
 
-            <a href="https://maps.app.goo.gl/Dn6sKp86cdJ2K5k79?g_st=ic" target="_blank" class="btn btn-primary"><i class="fa-solid fa-map-location-dot"></i> <span data-i18n="mapBtn">افتحي الموقع على الخريطة</span></a>
+            <a href="https://maps.app.goo.gl/Dn6sKp86cdJ2K5k79?g_st=ic" target="_blank" rel="noopener noreferrer" class="btn btn-primary"><i class="fa-solid fa-map-location-dot"></i> <span data-i18n="mapBtn">افتحي الموقع على الخريطة</span></a>
         </div>
 
         <iframe
@@ -384,11 +386,11 @@
     </div>
 </footer>
 
-<a href="https://wa.me/201125337717" target="_blank" rel="noopener noreferrer" class="whatsapp-float" aria-label="التواصل مع العيادة عبر واتساب" onclick="handleVibrate()">
+<a href="https://wa.me/201125337717" target="_blank" rel="noopener noreferrer" class="whatsapp-float" aria-label="التواصل مع العيادة عبر واتساب" data-action="vibrate">
     <i class="fa-brands fa-whatsapp" aria-hidden="true"></i><span class="whatsapp-float-hint">للتواصل</span>
 </a>
 
-<button class="back-to-top" id="backToTop" type="button" aria-label="العودة إلى أعلى الصفحة" title="العودة إلى أعلى الصفحة" onclick="window.scrollTo({top:0,behavior:'smooth'})">
+<button class="back-to-top" id="backToTop" type="button" aria-label="العودة إلى أعلى الصفحة" title="العودة إلى أعلى الصفحة" data-action="scroll-top">
     <i class="fa-solid fa-arrow-up" aria-hidden="true"></i>
 </button>
 
