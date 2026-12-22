@@ -1,5 +1,5 @@
 /* Dr Doaa dashboard redesign 2026-12-23 — approved preview design system */
-:root{--ink:#16283d;--soft:#64788d;--line:#dce8ef;--sky:#14b8a6;--teal:#0f766e;--navy:#102a43;--pink:#ec4899;--rose:#be185d;--bg:#f3f7f9;--card:#fff;--ok:#16a36a;--warn:#d97706;--bad:#e11d48;--radius:20px;--shadow:0 10px 30px rgba(16,42,67,.08)}
+:root{color-scheme:light;--ink:#16283d;--soft:#64788d;--line:#dce8ef;--sky:#14b8a6;--teal:#0f766e;--navy:#102a43;--pink:#ec4899;--rose:#be185d;--bg:#f3f7f9;--card:#fff;--ok:#16a36a;--warn:#d97706;--bad:#e11d48;--radius:20px;--shadow:0 10px 30px rgba(16,42,67,.08)}
 body{background:linear-gradient(160deg,#eef7f7,#f7f3f8 55%,#eef4fb);color:var(--ink)}
 .sidebar{background:linear-gradient(180deg,#0b2239,#123a52 60%,#0f4c4c)!important;border-left:1px solid rgba(255,255,255,.08)}
 .menu button{border-radius:14px!important;transition:.18s}
@@ -20,6 +20,6 @@ input[type="date"]::-webkit-calendar-picker-indicator,input[type="month"]::-webk
 .calendar-cell.blank{opacity:.38;background:#f1f5f8!important}
 .calendar-cell.has-bookings{background:linear-gradient(160deg,#fff,#fdf2f8)!important}
 @media(max-width:700px){.calendar-grid{gap:5px!important;padding:8px}.calendar-cell{min-height:64px!important;padding:6px!important;border-radius:12px!important;font-size:.78rem}.workspace{padding:16px!important}}
-@media(prefers-color-scheme:dark){:root{--ink:#e8f1f6;--soft:#a9bdca;--line:#2b4558;--bg:#0c1c2b;--card:#132c40}body{background:#0c1c2b}.panel,.stat,.request-card,.patient-card,.login-card,.modal-card,.calendar-grid{background:#132c40!important}.calendar-cell{background:#17344c!important;border-color:#2b4558!important}.field input,.field textarea,.field select,input[type="date"],input[type="month"]{background:#10283c!important;color:var(--ink)!important}}
 :root{--bg:#edf2f4;--line:#dbe5ea;--ink:#17313f;--soft:#5f7684;--sky:#1d74a8;--teal:#0d7a84;--pink:#c2437e;--rose:#a53468}
 body{font-family:"IBM Plex Sans Arabic","Cairo",system-ui,sans-serif}
+html{color-scheme:light}
