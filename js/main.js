@@ -560,7 +560,7 @@ function applyLanguage() {
 }
 
 function pregnancyMascotArt() {
-    return `<img src="assets/images/Calc.jpg" alt="" aria-hidden="true" loading="lazy">`;
+    return `<img src="assets/images/Calc.svg" alt="" aria-hidden="true" loading="lazy">`;
 }
 
 function initPregnancyNudge() {

@@ -40,7 +40,7 @@
 - `js/main.js`: منطق الموقع والحجز والربط الحالي مع Google Apps Script.
 - `js/gallery.js`: تشغيل قصص الصور، التقدم التلقائي، التنقل، والإيقاف المؤقت.
 - `assets/images`: صور الاسبلاش والبانر والدكتورة.
-- `assets/images/Calc.jpg`: صورة بطاقة رحلة الحمل المستخدمة في البطاقة والاختصارات.
+- `assets/images/Calc.svg`: صورة بطاقة رحلة الحمل المستخدمة في البطاقة والاختصارات.
 - يستخدم الموقع شعار المساعد من النسخة المنشورة لمشروع `smart-assistant` حتى لا يكرر الملف الثنائي داخل مستودع العيادة.
 - `assets/images/gallery`: الصور المستخدمة في شريط القصص وعارض الذكريات.
 - `google-apps-script/Code.gs`: نسخة محلية من Google Apps Script تشمل نقطة الحضور المؤقتة والتحقق الأسبوعي وقائمة حالة الحجز ورابط واتساب. نُشرت الميزات على تطبيق الويب المرتبط بالموقع في الإصدار 66.
@@ -50,13 +50,13 @@
 
 استبدل الصور مع الاحتفاظ بنفس الأسماء:
 
-- `splash.png`
-- `banner.png`
-- `doctor.png`
-- `gallery/memory-01.jpg`
-- `gallery/memory-02.png`
-- `gallery/memory-03.jpg`
-- `gallery/memory-04.png`
-- `gallery/memory-05.png`
+- `splash.svg`
+- `banner.svg`
+- `doctor.svg`
+- `gallery/memory-01.svg`
+- `gallery/memory-02.svg`
+- `gallery/memory-03.svg`
+- `gallery/memory-04.svg`
+- `gallery/memory-05.svg`
 
 يمكن استخدام صور JPG أو PNG بدل SVG، لكن عندها يجب تعديل الامتداد في `index.html`.
