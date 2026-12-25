@@ -813,27 +813,27 @@ function renderBookingForm() {
             <div class="form-grid">
                 <div class="form-field">
                     <label for="pName">${t("name")}</label>
-                    <input type="text" id="pName" placeholder="${t("name")}" autocomplete="name" required aria-required="true" oninput="checkNameInput(this)">
+                    <input type="text" id="pName" placeholder="${t("name")}" autocomplete="name" required aria-required="true">
                     <div id="nameErr" class="error-hint">${t("nameErr")}</div>
                 </div>
 
                 <div class="form-field">
                     <label for="pPhone">${t("phone")}</label>
-                    <input type="tel" id="pPhone" inputmode="numeric" autocomplete="tel" maxlength="11" pattern="01[0-9]{9}" required aria-required="true" placeholder="011xxxxxxxx" oninput="checkPhoneInput(this)">
+                    <input type="tel" id="pPhone" inputmode="numeric" autocomplete="tel" maxlength="11" pattern="01[0-9]{9}" required aria-required="true" placeholder="011xxxxxxxx">
                     <div id="phoneErr" class="error-hint">${t("phoneErr")}</div>
                 </div>
 
                 ${!isContacts ? `
                 <div class="form-field full">
                     <label for="pBookingDate">${isBirth ? t("deliveryDate") : (isLabs ? t("contactDate") : t("bookingDate"))}</label>
-                    <input type="date" id="pBookingDate" min="${today}" required aria-required="true" onchange="checkWeekend(this)">
+                    <input type="date" id="pBookingDate" min="${today}" required aria-required="true">
                 </div>
                 ` : ""}
 
                 ${isConsult ? `
                     <div class="form-field full">
                         <label>${t("lastVisit")}</label>
-                        <input type="date" id="pLastVisit" max="${today}" onchange="check15Days()">
+                        <input type="date" id="pLastVisit" max="${today}">
                         <div id="dateFeedback" class="feedback-box"></div>
                     </div>
                 ` : ""}
@@ -846,7 +846,7 @@ function renderBookingForm() {
                 ${(!isBirth && !isContacts) ? `
                     <div class="form-field full">
                         <label class="checkbox-line">
-                            <input type="checkbox" id="needUpload" onchange="toggleUpload(this)">
+                            <input type="checkbox" id="needUpload">
                             ${t("uploadCheck")}
                         </label>
                         <div id="uploadBox" class="upload-box">
@@ -858,7 +858,7 @@ function renderBookingForm() {
             </div>
 
             <div class="submit-area" id="submitArea">
-                <button class="smart-submit" onclick="${isBirth ? "submitBirth()" : "submitBooking()"}">
+                <button class="smart-submit" type="button" data-action="${isBirth ? "submit-birth" : "submit-booking"}">
                     <i class="fa-solid ${isLabs || isContacts ? "fa-paper-plane" : "fa-calendar-check"}"></i>
                     ${isContacts ? t("contactBtn") : (isLabs ? t("send") : (isBirth ? t("birthBtn") : t("confirm")))}
                 </button>
@@ -1487,6 +1487,15 @@ function handleVibrate() {
 
 // Security hardening (2026-12-22): delegated actions replace inline onclick
 // handlers so Content-Security-Policy can forbid inline scripts.
+document.addEventListener('input', function (event) {
+    if (event.target.id === 'pName') checkNameInput(event.target);
+    if (event.target.id === 'pPhone') checkPhoneInput(event.target);
+});
+document.addEventListener('change', function (event) {
+    if (event.target.id === 'pBookingDate') checkWeekend(event.target);
+    if (event.target.id === 'pLastVisit') check15Days();
+    if (event.target.id === 'needUpload') toggleUpload(event.target);
+});
 document.addEventListener('click', function (event) {
     var el = event.target.closest('[data-action]');
     if (!el) return;
