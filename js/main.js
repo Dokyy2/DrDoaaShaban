@@ -1516,11 +1516,40 @@ document.addEventListener('click', function (event) {
     if (actions[el.dataset.action]) actions[el.dataset.action]();
 });
 
-/* Gentle snow: light canvas overlay. Flakes settle briefly on booking
-   field top edges and can be brushed away with the mouse. Decorative
-   only: pointer-events none, reduced-motion respected, pauses hidden. */
+/* Gentle snow: light canvas overlay. Flakes settle on booking field
+   top edges and can be brushed away with the mouse. Decorative only:
+   pointer-events none, reduced-motion respected, pauses hidden.
+   Seasonal: on by default until end of 7 Jan 2027 (Africa/Cairo);
+   after that the toggle is removed and the original style returns.
+   The visitor's toggle choice is saved in their browser. */
 (function initSnow() {
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    var SNOW_END = Date.parse("2027-01-07T23:59:59+02:00");
+    var toggle = document.getElementById("snowToggle");
+    if (Date.now() > SNOW_END) { if (toggle) toggle.remove(); return; }
+    var saved = null;
+    try { saved = localStorage.getItem("drdoaaSnow"); } catch (e) {}
+    var reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    var enabled = saved ? saved === "on" : !reduced;
+    var running = false, rafId = null;
+    function setToggle() { if (toggle) toggle.setAttribute("aria-checked", enabled ? "true" : "false"); }
+    setToggle();
+    if (toggle) toggle.addEventListener("click", function () {
+        enabled = !enabled;
+        try { localStorage.setItem("drdoaaSnow", enabled ? "on" : "off"); } catch (e) {}
+        setToggle();
+        if (enabled && !running) startSnow();
+        if (!enabled && running) stopSnow();
+    });
+    if (!enabled) return;
+    startSnow();
+    function stopSnow() {
+        running = false;
+        if (rafId) cancelAnimationFrame(rafId);
+        var c = document.querySelector(".snow-canvas");
+        if (c) c.remove();
+    }
+    function startSnow() {
+    running = true;
     var canvas = document.createElement("canvas");
     canvas.className = "snow-canvas";
     canvas.setAttribute("aria-hidden", "true");
@@ -1566,7 +1595,8 @@ document.addEventListener('click', function (event) {
     window.addEventListener("pointermove", function (e) { mouse.x = e.clientX; mouse.y = e.clientY; }, { passive: true });
 
     function frame() {
-        requestAnimationFrame(frame);
+        if (!running) return;
+        rafId = requestAnimationFrame(frame);
         if (document.hidden) return;
         ctx.clearRect(0, 0, W, H);
         ctx.shadowColor = "rgba(150,170,220,0.55)";
@@ -1606,5 +1636,6 @@ document.addEventListener('click', function (event) {
             ctx.fill();
         });
     }
-    requestAnimationFrame(frame);
+    rafId = requestAnimationFrame(frame);
+    }
 })();
