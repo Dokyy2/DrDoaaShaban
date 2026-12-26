@@ -1586,7 +1586,7 @@ document.addEventListener('click', function (event) {
         ledges = [];
         document.querySelectorAll("#bookingArea input, #bookingArea textarea, #bookingArea select").forEach(function (el) {
             var r = el.getBoundingClientRect();
-            if (r.width > 40 && r.top > 0 && r.top < H) ledges.push({ left: r.left, right: r.right, top: r.top });
+            if (el.offsetParent !== null && r.height > 10 && r.width > 40 && r.top > 0 && r.top < H) ledges.push({ left: r.left, right: r.right, top: r.top });
         });
     }
     resize();

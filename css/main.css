@@ -2742,7 +2742,7 @@ html.snow-dark .brand strong,html.snow-dark .brand span,html.snow-dark .nav a,ht
 html.snow-dark .nav,html.snow-dark [data-mode="light"] .nav{background:rgba(56,189,248,.10)!important}
 html.snow-dark .icon-btn,html.snow-dark .text-btn,html.snow-dark .snow-toggle{background:rgba(24,40,68,.9)!important;border-color:rgba(148,197,255,.3)}
 html.snow-dark section{background:transparent!important}
-html.snow-dark .hero{background:linear-gradient(90deg,rgba(7,19,29,.72),rgba(10,20,36,.38),rgba(10,20,36,.12)),url("../assets/images/banner.svg") center top/cover no-repeat!important}
+html.snow-dark .hero{background:linear-gradient(90deg,rgba(7,19,29,.34),rgba(10,20,36,.16),rgba(10,20,36,.05)),url("../assets/images/banner.svg") center top/cover no-repeat!important}
 html.snow-dark .booking-panel,html.snow-dark .service-card,html.snow-dark .about-card,html.snow-dark .review-card,html.snow-dark .contact-card,html.snow-dark .visit-option,html.snow-dark .assistant-card{background:linear-gradient(145deg,rgba(22,38,66,.95),rgba(14,26,48,.95))!important;color:var(--text-main);border-color:rgba(148,197,255,.26)!important}
 html.snow-dark input,html.snow-dark select,html.snow-dark textarea{background:rgba(10,20,38,.92)!important;color:var(--text-main)!important;border-color:rgba(148,197,255,.38)!important;color-scheme:dark}
 html.snow-dark input::placeholder,html.snow-dark textarea::placeholder{color:#8fa8c8}
