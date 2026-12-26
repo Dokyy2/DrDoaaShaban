@@ -1525,13 +1525,17 @@ document.addEventListener('click', function (event) {
 (function initSnow() {
     var SNOW_END = Date.parse("2027-01-07T23:59:59+02:00");
     var toggle = document.getElementById("snowToggle");
-    if (Date.now() > SNOW_END) { if (toggle) toggle.remove(); return; }
+    if (Date.now() > SNOW_END) { if (toggle) toggle.remove(); document.documentElement.classList.remove("snow-dark"); document.documentElement.setAttribute("data-mode", "light"); return; }
     var saved = null;
     try { saved = localStorage.getItem("drdoaaSnow"); } catch (e) {}
     var reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     var enabled = saved ? saved === "on" : !reduced;
     var running = false, rafId = null;
-    function setToggle() { if (toggle) toggle.setAttribute("aria-checked", enabled ? "true" : "false"); }
+    function setToggle() {
+        if (toggle) toggle.setAttribute("aria-checked", enabled ? "true" : "false");
+        document.documentElement.classList.toggle("snow-dark", enabled);
+        document.documentElement.setAttribute("data-mode", enabled ? "dark" : "light");
+    }
     setToggle();
     if (toggle) toggle.addEventListener("click", function () {
         enabled = !enabled;
@@ -1613,6 +1617,12 @@ document.addEventListener('click', function (event) {
             ctx.fill();
             return true;
         });
+        if (ledges.length && settled.length < 650) {
+            for (var t = 0; t < 3; t++) {
+                var TL = ledges[Math.floor(Math.random() * ledges.length)];
+                settled.push({ x: TL.left + 4 + Math.random() * (TL.right - TL.left - 8), y: TL.top - 1 - Math.random() * 3.5, r: 1.8 + Math.random() * 1.8, life: 900 + Math.random() * 900 });
+            }
+        }
         flakes.forEach(function (f, idx) {
             f.sway += f.swaySpeed;
             f.x += f.vx + Math.sin(f.sway) * 0.35;

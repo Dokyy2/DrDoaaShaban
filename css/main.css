@@ -2733,3 +2733,18 @@ body.pregnancy-nudge-open { overflow:hidden; }
 .snow-toggle[aria-checked="false"]{opacity:.65}
 .snow-toggle[aria-checked="false"] .snow-toggle-icon{filter:grayscale(1)}
 @media (max-width:700px){.snow-toggle{height:32px;padding:0 6px;gap:4px}.snow-toggle-track{width:30px;height:17px}.snow-toggle-knob{width:13px;height:13px}.snow-toggle[aria-checked="true"] .snow-toggle-knob{transform:translateX(-13px)}}
+
+/* Snow mode: dark backdrop so snow shows; toggle off returns original light style */
+html.snow-dark{--page-bg:#0a1424;--silk-bg:#0d1a2e;--card-bg:rgba(18,30,52,.92);--text-main:#f4f8ff;--text-soft:#b9c9e2;--dark-pink:#9be8ff;--primary-soft:rgba(56,189,248,.14);--border-soft:rgba(148,197,255,.32);--shadow-soft:0 24px 60px rgba(0,0,0,.45)}
+html.snow-dark body{background:radial-gradient(1100px 600px at 80% -10%,#1d3357 0%,transparent 60%),radial-gradient(900px 520px at 10% 0%,#2a2148 0%,transparent 55%),linear-gradient(180deg,#0a1424,#0d1a2e 55%,#0a1424);color:var(--text-main)}
+html.snow-dark .topbar{background:rgba(13,26,46,.88)!important;border-color:rgba(148,197,255,.28)!important;backdrop-filter:blur(14px)}
+html.snow-dark .brand strong,html.snow-dark .brand span,html.snow-dark .nav a,html.snow-dark .icon-btn,html.snow-dark .text-btn{color:var(--text-main)!important}
+html.snow-dark .nav,html.snow-dark [data-mode="light"] .nav{background:rgba(56,189,248,.10)!important}
+html.snow-dark .icon-btn,html.snow-dark .text-btn,html.snow-dark .snow-toggle{background:rgba(24,40,68,.9)!important;border-color:rgba(148,197,255,.3)}
+html.snow-dark section,html.snow-dark .hero{background:transparent!important}
+html.snow-dark .booking-panel,html.snow-dark .service-card,html.snow-dark .about-card,html.snow-dark .review-card,html.snow-dark .contact-card,html.snow-dark .visit-option,html.snow-dark .assistant-card{background:linear-gradient(145deg,rgba(22,38,66,.95),rgba(14,26,48,.95))!important;color:var(--text-main);border-color:rgba(148,197,255,.26)!important}
+html.snow-dark input,html.snow-dark select,html.snow-dark textarea{background:rgba(10,20,38,.92)!important;color:var(--text-main)!important;border-color:rgba(148,197,255,.38)!important;color-scheme:dark}
+html.snow-dark input::placeholder,html.snow-dark textarea::placeholder{color:#8fa8c8}
+html.snow-dark h1,html.snow-dark h2,html.snow-dark h3,html.snow-dark p,html.snow-dark label,html.snow-dark .hero-note{color:var(--text-main)}
+html.snow-dark .mobile-menu{background:rgba(13,26,46,.97)!important}
+html.snow-dark .mobile-menu a{color:var(--text-main)!important}
