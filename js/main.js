@@ -1584,7 +1584,7 @@ document.addEventListener('click', function (event) {
     }
     function refreshLedges() {
         ledges = [];
-        document.querySelectorAll("#bookingArea input, #bookingArea textarea, #bookingArea select, #bookingArea .booking-panel").forEach(function (el) {
+        document.querySelectorAll("#bookingArea input, #bookingArea textarea, #bookingArea select").forEach(function (el) {
             var r = el.getBoundingClientRect();
             if (r.width > 40 && r.top > 0 && r.top < H) ledges.push({ left: r.left, right: r.right, top: r.top });
         });

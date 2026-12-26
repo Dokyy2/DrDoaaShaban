@@ -2748,3 +2748,6 @@ html.snow-dark input::placeholder,html.snow-dark textarea::placeholder{color:#8f
 html.snow-dark h1,html.snow-dark h2,html.snow-dark h3,html.snow-dark p,html.snow-dark label,html.snow-dark .hero-note{color:var(--text-main)}
 html.snow-dark .mobile-menu{background:rgba(13,26,46,.97)!important}
 html.snow-dark .mobile-menu a{color:var(--text-main)!important}
+html.snow-dark .info-card,html.snow-dark .stat-card,html.snow-dark .gallery-card,html.snow-dark .story-card,html.snow-dark .pregnancy-result-card{background:linear-gradient(145deg,rgba(22,38,66,.96),rgba(14,26,48,.96))!important;color:var(--text-main)!important;border-color:rgba(148,197,255,.26)!important}
+html.snow-dark .info-card p,html.snow-dark .stat-label,html.snow-dark .section-lead{color:#cfe0f5!important}
+html.snow-dark .stat-number{color:#9be8ff!important}
