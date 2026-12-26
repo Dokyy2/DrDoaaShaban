@@ -1597,6 +1597,9 @@ document.addEventListener('click', function (event) {
     window.addEventListener("resize", function () { resize(); refreshLedges(); }, { passive: true });
     window.addEventListener("scroll", refreshLedges, { passive: true });
     window.addEventListener("pointermove", function (e) { mouse.x = e.clientX; mouse.y = e.clientY; }, { passive: true });
+    document.addEventListener("click", function (e) {
+        if (e.target.closest('[data-action="submit-booking"],[data-action="submit-birth"],[data-action="select-visit"]')) settled = [];
+    });
 
     function frame() {
         if (!running) return;
