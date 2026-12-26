@@ -1620,10 +1620,10 @@ document.addEventListener('click', function (event) {
             ctx.fill();
             return true;
         });
-        if (ledges.length && settled.length < 650) {
-            for (var t = 0; t < 3; t++) {
+        if (ledges.length && settled.length < 380 && Math.random() < 0.12) {
+            for (var t = 0; t < 1; t++) {
                 var TL = ledges[Math.floor(Math.random() * ledges.length)];
-                settled.push({ x: TL.left + 4 + Math.random() * (TL.right - TL.left - 8), y: TL.top - 1 - Math.random() * 3.5, r: 1.8 + Math.random() * 1.8, life: 900 + Math.random() * 900 });
+                settled.push({ x: TL.left + 4 + Math.random() * (TL.right - TL.left - 8), y: TL.top - 1 - Math.random() * 3.5, r: 1.8 + Math.random() * 1.8, life: 500 + Math.random() * 500 });
             }
         }
         flakes.forEach(function (f, idx) {
@@ -1637,7 +1637,7 @@ document.addEventListener('click', function (event) {
             for (var j = 0; j < ledges.length; j++) {
                 var L = ledges[j];
                 if (f.x > L.left + 3 && f.x < L.right - 3 && f.y >= L.top - 1 && f.y <= L.top + 3 && Math.random() < 0.85) {
-                    if (settled.length < 650) settled.push({ x: f.x, y: L.top - 1 - Math.random() * 3.5, r: f.r + 1.1, life: 900 + Math.random() * 900 });
+                    if (settled.length < 380) settled.push({ x: f.x, y: L.top - 1 - Math.random() * 3.5, r: f.r + 1.1, life: 500 + Math.random() * 500 });
                     flakes[idx] = spawn(false);
                     return;
                 }
