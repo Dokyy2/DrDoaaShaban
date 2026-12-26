@@ -1515,3 +1515,96 @@ document.addEventListener('click', function (event) {
     };
     if (actions[el.dataset.action]) actions[el.dataset.action]();
 });
+
+/* Gentle snow: light canvas overlay. Flakes settle briefly on booking
+   field top edges and can be brushed away with the mouse. Decorative
+   only: pointer-events none, reduced-motion respected, pauses hidden. */
+(function initSnow() {
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    var canvas = document.createElement("canvas");
+    canvas.className = "snow-canvas";
+    canvas.setAttribute("aria-hidden", "true");
+    document.body.appendChild(canvas);
+    var ctx = canvas.getContext("2d");
+    var W = 0, H = 0, flakes = [], settled = [], ledges = [];
+    var mouse = { x: -9999, y: -9999 };
+    var mobile = window.matchMedia("(max-width: 700px)").matches;
+
+    function resize() {
+        var dpr = Math.min(window.devicePixelRatio || 1, 1.5);
+        W = window.innerWidth; H = window.innerHeight;
+        canvas.width = W * dpr; canvas.height = H * dpr;
+        canvas.style.width = W + "px"; canvas.style.height = H + "px";
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    }
+    function spawn(anywhere) {
+        return {
+            x: Math.random() * W,
+            y: anywhere ? Math.random() * H : -6,
+            r: 1 + Math.random() * 2.2,
+            vy: 0.35 + Math.random() * 0.75,
+            vx: (Math.random() - 0.5) * 0.3,
+            sway: Math.random() * Math.PI * 2,
+            swaySpeed: 0.004 + Math.random() * 0.01,
+            alpha: 0.55 + Math.random() * 0.45
+        };
+    }
+    function refreshLedges() {
+        ledges = [];
+        document.querySelectorAll("#bookingArea input, #bookingArea textarea, #bookingArea select, #bookingArea .booking-panel").forEach(function (el) {
+            var r = el.getBoundingClientRect();
+            if (r.width > 40 && r.top > 0 && r.top < H) ledges.push({ left: r.left, right: r.right, top: r.top });
+        });
+    }
+    resize();
+    var count = mobile ? 34 : 72;
+    for (var i = 0; i < count; i++) flakes.push(spawn(true));
+    refreshLedges();
+    setInterval(refreshLedges, 600);
+    window.addEventListener("resize", function () { resize(); refreshLedges(); }, { passive: true });
+    window.addEventListener("scroll", refreshLedges, { passive: true });
+    window.addEventListener("pointermove", function (e) { mouse.x = e.clientX; mouse.y = e.clientY; }, { passive: true });
+
+    function frame() {
+        requestAnimationFrame(frame);
+        if (document.hidden) return;
+        ctx.clearRect(0, 0, W, H);
+        ctx.shadowColor = "rgba(150,170,220,0.55)";
+        ctx.shadowBlur = 3;
+        // settled snow on field edges: melts slowly, brushed by mouse
+        settled = settled.filter(function (s) {
+            var dx = s.x - mouse.x, dy = s.y - mouse.y;
+            if (dx * dx + dy * dy < 900) { s.life -= 14; s.x += dx > 0 ? 1.6 : -1.6; }
+            s.life -= 0.25;
+            if (s.life <= 0) return false;
+            ctx.beginPath();
+            ctx.fillStyle = "rgba(255,255,255," + Math.min(0.95, s.life / 60) + ")";
+            ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
+            ctx.fill();
+            return true;
+        });
+        flakes.forEach(function (f, idx) {
+            f.sway += f.swaySpeed;
+            f.x += f.vx + Math.sin(f.sway) * 0.35;
+            f.y += f.vy;
+            var mdx = f.x - mouse.x, mdy = f.y - mouse.y;
+            var md2 = mdx * mdx + mdy * mdy;
+            if (md2 < 4900 && md2 > 1) { var md = Math.sqrt(md2); f.x += (mdx / md) * 1.1; f.y += (mdy / md) * 0.4; }
+            // settle on a booking field top edge
+            for (var j = 0; j < ledges.length; j++) {
+                var L = ledges[j];
+                if (f.x > L.left + 3 && f.x < L.right - 3 && f.y >= L.top - 1 && f.y <= L.top + 3 && Math.random() < 0.55) {
+                    if (settled.length < 240) settled.push({ x: f.x, y: L.top - 1 - Math.random() * 2.5, r: f.r + 0.5, life: 240 + Math.random() * 240 });
+                    flakes[idx] = spawn(false);
+                    return;
+                }
+            }
+            if (f.y > H + 6 || f.x < -8 || f.x > W + 8) flakes[idx] = spawn(false);
+            ctx.beginPath();
+            ctx.fillStyle = "rgba(255,255,255," + f.alpha + ")";
+            ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
+            ctx.fill();
+        });
+    }
+    requestAnimationFrame(frame);
+})();
