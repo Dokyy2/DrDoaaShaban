@@ -1574,8 +1574,8 @@ document.addEventListener('click', function (event) {
         // settled snow on field edges: melts slowly, brushed by mouse
         settled = settled.filter(function (s) {
             var dx = s.x - mouse.x, dy = s.y - mouse.y;
-            if (dx * dx + dy * dy < 900) { s.life -= 14; s.x += dx > 0 ? 1.6 : -1.6; }
-            s.life -= 0.25;
+            if (dx * dx + dy * dy < 1764) { s.life -= 40; s.x += dx > 0 ? 2.4 : -2.4; s.y -= 0.8; }
+            s.life -= 0.08;
             if (s.life <= 0) return false;
             ctx.beginPath();
             ctx.fillStyle = "rgba(255,255,255," + Math.min(0.95, s.life / 60) + ")";
@@ -1593,8 +1593,8 @@ document.addEventListener('click', function (event) {
             // settle on a booking field top edge
             for (var j = 0; j < ledges.length; j++) {
                 var L = ledges[j];
-                if (f.x > L.left + 3 && f.x < L.right - 3 && f.y >= L.top - 1 && f.y <= L.top + 3 && Math.random() < 0.55) {
-                    if (settled.length < 240) settled.push({ x: f.x, y: L.top - 1 - Math.random() * 2.5, r: f.r + 0.5, life: 240 + Math.random() * 240 });
+                if (f.x > L.left + 3 && f.x < L.right - 3 && f.y >= L.top - 1 && f.y <= L.top + 3 && Math.random() < 0.85) {
+                    if (settled.length < 650) settled.push({ x: f.x, y: L.top - 1 - Math.random() * 3.5, r: f.r + 1.1, life: 900 + Math.random() * 900 });
                     flakes[idx] = spawn(false);
                     return;
                 }
